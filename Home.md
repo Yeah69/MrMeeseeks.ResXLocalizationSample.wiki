@@ -2,7 +2,7 @@ Welcome to the MrMeeseeks.ResXLocalizationSample wiki!
 
 # The Road to Localization in an Open Source Project
 
-By deciding to go the localization road in my open source project, I had to learn a lot and overcome some problems. In this blog post I would like to describe for you exactly that. 
+By deciding to go the localization road in my open source (OS) project, I had to learn a lot and overcome some problems. In this blog post I would like to describe for you exactly that. 
 
 ## The hurdles of localization
 
