@@ -8,8 +8,7 @@ There are a lot of issues that make localizations difficult:
 * It takes up capacity on an ongoing basis. With every new sprint, every new feature, there are new texts that want to be localized.
 * Expertise in the language to be localized is necessary and languages are very difficult to learn, as probably almost everyone should know from their own experience.
 * It delays and complicates the process. Are localizations done in parallel with development? What if texts change afterwards? Also, the language experts might not see the texts in the context of the app. Or do you do the localizations sequentially and after the feature is developed? But then you have to expect that the release will be delayed because of that.
-
-Whether you tackle localizations at all or not is a question in software development that makes a serious difference. For localizations, an abstraction layer is necessary, because you want to keep texts localized and interchangeable at certain points. The ease of not offering localizations at all is tempting, because it can save a lot of effort and complexity in software development.
+* Whether you tackle localizations at all or not is a question in software development that makes a serious difference. For localizations, an abstraction layer is necessary, because you want to keep texts localized and interchangeable at certain points. The ease of not offering localizations at all is tempting, because it can save a lot of effort and complexity in software development.
 
 That's a challenge even for companies. And now I'm standing in front of my project as a recreational open source developer and thinking about its localization.For open source projects (especially small ones in manpower like mine) the hurdle is all the bigger due to lack of capacity.  It's unfortunate, because many open source applications could be relevant to those who at the same time can't afford commercial alternatives and don't know English or the other commonly localized languages. That is, where the benefit seems great, the hurdle is even greater. To tell about it I would like to lead through a small history journey of my experiences from the localization of my OS project.
 
@@ -71,3 +70,7 @@ I have created a third repository. This one is just a sample project using the o
 ![Language Switching](https://github.com/Yeah69/MrMeeseeks.ResXLocalizationSample/blob/main/Doc/LanguageSwitching.gif)
 
 I could have also referred you to my accounting project. However, it is so big that it is harder to get an overview of the localization elements.
+
+## Final thoughts
+
+Are all localization problems solved now? No, certainly not. But this is two steps closer to the goal of minimizing human effort. Now I don't have to burden my aunt and my ex-girlfriend with more work. Uh yeah. The great thing is that you automatically get a base localization generated and language experts are always welcome to contribute if they want. There is no pressure on anyone to take care of the localizations, but anyone who wants to has the opportunity to become active. In my opinion, this is worth its weight in gold for an open source project. 
