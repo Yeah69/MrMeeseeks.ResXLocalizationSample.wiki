@@ -26,3 +26,48 @@ At first I decided to localize only in English and German, because these languag
 For further languages I needed help and I also looked for help.  I found it with my aunt. She is also born in Russia and works in the field of finance. Perfect! In addition, I had a Hungarian friend at that time, who thankfully agreed to help (Szia, magyarország. Hogy vagy?). I had their agreement, but I was still hesitant to take advantage of it.  The program should be in a state that is worth something. That is another realization: I did not want to let these helpers, who are dear to me, work unnecessarily and regularly for me completely free of charge. I just had a bad feeling about that.
 
 But I used the help once and then my hobby project was translated into four languages (out of 7,111; source wikipedia). Uh yeah. And then consciously or subconsciously I procrastinated with features that needed new texts. I preferred to deal with other things, which is not bad per se, but it inhibits the development of the real purpose of the project. When I started again with new features, I used the English values into the Russian and Hungarian localizations as placeholders for the new texts. This is what happened to the project until a few weeks ago when I developed a new solution for myself. I had a hard time asking my aunt. And the relationship with my Hungarian girlfriend at that time passed in the meantime.
+
+## The solution I came up with
+
+I solved the problems I had with localizations with the help of two projects. These are very specialized and designed for the C#/WPF/DeepL techstack. Those who also work with C#/WPF/DeepL are welcome to try these projects. I am looking forward to feedback. I go into the technical details in the wikis of the respective projects. Feel free to have a look there if you are interested. However, the concepts will certainly be transferable to other tech stacks as well. This will be the topic here.
+
+Unfortunately I won't be able to spare you a short dry definition of the terminology, so let's get it over with quickly!
+
+My projects distinguish between four categories of localization files:
+
+* The default file - this specifies the localization keys and texts that will be localized.
+* The automatic files - same keys as the standard file, but with translated texts. One for each supported language.
+* The overriding files - same keys as the default file, but with translated texts. One per supported language at most. These offer the possibility to manually and selectively override automatic translations.
+* The combined files - same keys as the standard file, but with translated texts. One for each supported language. The texts are combined from an automatic and, if necessary, an override file.
+
+Now a rough description of the two projects and what they do:
+
+* MrMeeseeks.ResXTranslationCombinator - as the name and the definition of the terminology suggest: this project gets the default file and the overriding files at the beginning. From this it generates the automatic and combined files.I will simply call it the TranslationCombinator from now on.
+* MrMeeseeks.ResXToViewModelGenerator - this project initially gets the default file and the combined files. From this it generates localization ViewModels that can be conveniently used according to the Model-View-ViewModel Pattern (MVVM). I'll just call it the ViewModelGenerator from now on.
+
+I'll be happy to torture you with more conceptual details and my personal experiences with these projects.
+
+### The TranslationCombinator
+
+The TranslationCombinator is implemented as a github action step. If you follow the workflow - documented and recommended in the repository - the step reacts as soon as changes are made to localization files. Then it uses the translation service (I chose DeepL) to create or add the automatic files. After that, taking into account any overriding files, the combined files are created or added. Last but not least, a pull request is created if the process resulted in changes to the files.
+
+Ideally, the developers only need to make changes to the default file as soon as they need new localizations. Ideally, there is no need to use the language experts. However, they can provide overrides to it when the need arises. Everything else is done by the TranslationCombinator. This also allows for completely asynchronous collaboration between developers and language experts.
+
+Some conceptual choices:
+* The translation service automatically detects the source language, so you can choose any of the supported languages in the default file without explicitly specifying which one it is.
+* automatic files act as caches. Translations are created only for missing values. If the maintainers want to have a value translated again automatically, they can simply delete the value.
+* TranslationCombinator creates a template file for overriding files. If you want to override texts of a certain language it is enough to rename the template file instead of copy&paste it. In the next pull request the template file will be created in this case.
+* You can manually override a non-supported language if you completely fill in an overriding file. However, in this case you should make sure that you supply the manual translations for new keys, otherwise these localizations will remain empty.
+* A lesson I had to learn: The TranslationCombinator should sort the keys of the generated files! Otherwise the pull request diff will explode.
+
+### The ViewModelGenerator
+
+The localization files have an XML format which is not designed for direct use in MVVM projects. This is where the ViewModelGenerator helps out. It takes the default file and the combined files and generates a set of ViewModel interfaces and classes from them. These can then be read directly from elements in the View and ViewModel layers. They also provide a convenient and performant way to switch languages at runtime.
+
+### The sample project
+
+I have created a third repository. This one is just a sample project using the other two projects in combination. If you want to see a complete example in action, feel free to check it out. Please note that I focused on the localization process there.  This means that the rest of the code is not up to my usual standards. Here is a small animation of the result (I go through all languages once "slowly" and then a few times at full speed):
+
+![Language Switching](https://github.com/Yeah69/MrMeeseeks.ResXLocalizationSample/blob/main/Doc/LanguageSwitching.gif)
+
+I could have also referred you to my accounting project. However, it is so big that it is harder to get an overview of the localization elements.
