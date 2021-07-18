@@ -1,6 +1,6 @@
 Welcome to the MrMeeseeks.ResXLocalizationSample wiki!
 
-## Motivation for localization
+## The hurdles of to localization
 
 There are a lot of issues that make localizations difficult:
 
