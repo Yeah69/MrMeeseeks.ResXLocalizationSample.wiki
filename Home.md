@@ -71,7 +71,7 @@ I have created a third repository. This one is just a [sample project](https://g
 
 ![Language Switching](https://github.com/Yeah69/MrMeeseeks.ResXLocalizationSample/blob/main/Doc/LanguageSwitching.gif)
 
-You can also have a look at the new localization workflow at the previously mentioned accounting hobby project. However, at the moment it is on an [experimental branch](https://github.com/Yeah69/BFF/tree/experimantal/settingUpLocalization) and is yet to be integrated into `develop`.
+You can also have a look at the new localization workflow at the previously mentioned accounting hobby project ([Project BFF](https://github.com/Yeah69/BFF)).
 
 ## Final thoughts
 
